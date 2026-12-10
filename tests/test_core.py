@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-import sys
 import os
+import sys
+from typing import ClassVar
 
 # Set up offscreen platform before any Qt imports
 os.environ['QT_QPA_PLATFORM'] = 'offscreen'
@@ -11,17 +12,25 @@ os.environ['QT_QPA_PLATFORM'] = 'offscreen'
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 
 from src.core.config import Config
-from src.core.settings import (
-    load_settings, save_settings, load_session, save_session, 
-    clear_session, fit_messages
-)
 from src.core.parsers import (
-    parse_blocks, parse_inline, parse_table, format_table,
-    render_inline_html, render_text_html
+    format_table,
+    parse_blocks,
+    parse_inline,
+    parse_table,
+    render_inline_html,
+    render_text_html,
 )
-from src.prompts import build_system_prompt, STARTERS, LEVELS
+from src.core.settings import (
+    clear_session,
+    fit_messages,
+    load_session,
+    load_settings,
+    save_session,
+    save_settings,
+)
 from src.core.workers import LLMWorker
 from src.core.workers.llm_worker import ApiError
+from src.prompts import LEVELS, STARTERS, build_system_prompt
 
 
 class TestConfig:
@@ -353,7 +362,7 @@ class TestLLMWorker:
         class FakeResponse:
             status_code = 429
             text = ""
-            headers = {"Retry-After": "0"}
+            headers: ClassVar[dict[str, str]] = {"Retry-After": "0"}
 
             def __enter__(self):
                 return self

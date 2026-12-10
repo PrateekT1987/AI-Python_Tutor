@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import math
 import sys
 from pathlib import Path
@@ -9,8 +10,8 @@ from pathlib import Path
 from PyQt6.QtCore import (
     QProcess,
     QProcessEnvironment,
-    QTemporaryDir,
     Qt,
+    QTemporaryDir,
     QTimer,
     QUrl,
     pyqtSignal,
@@ -30,11 +31,11 @@ from PyQt6.QtWidgets import (
 
 from src.core.logging_setup import get_logger
 from src.core.parsers import (
+    escape_html,
     parse_blocks,
     parse_table,
     render_table_html,
     render_text_html,
-    escape_html,
 )
 
 log = get_logger(__name__)
@@ -382,10 +383,8 @@ class MessageBubble(QFrame):
     def _on_anchor(self, url: QUrl):
         href = url.toString()
         if href.startswith("copy:"):
-            try:
+            with contextlib.suppress(ValueError):
                 self._copy_code(int(href.split(":", 1)[1]))
-            except ValueError:
-                pass
         elif href.startswith("ask:"):
             try:
                 index = int(href.split(":", 1)[1])

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 from pathlib import Path
@@ -45,7 +46,7 @@ def session_path() -> Path:
 def load_settings() -> dict:
     path = settings_path()
     try:
-        with open(path, "r", encoding="utf-8") as f:
+        with open(path, encoding="utf-8") as f:
             data = json.load(f)
         if not isinstance(data, dict):
             return DEFAULT_SETTINGS.copy()
@@ -67,7 +68,7 @@ def save_settings(settings: dict) -> None:
 def load_session() -> list[dict]:
     path = session_path()
     try:
-        with open(path, "r", encoding="utf-8") as f:
+        with open(path, encoding="utf-8") as f:
             data = json.load(f)
         if not isinstance(data, list):
             return []
@@ -95,10 +96,8 @@ def save_session(history: list[dict]) -> None:
 
 
 def clear_session() -> None:
-    try:
+    with contextlib.suppress(OSError):
         os.remove(session_path())
-    except OSError:
-        pass
 
 
 def fit_messages(messages: list[dict], max_chars: int | None = None) -> list[dict]:

@@ -469,7 +469,7 @@ class MainWindow(QMainWindow):
             int(viewport * self.COLUMN_MAX_FRACTION),
             self.COLUMN_ABSOLUTE_MAX,
         )
-        return max(self.MIN_MARGIN, (viewport - column_width) // 2)
+        return int(max(self.MIN_MARGIN, (viewport - column_width) // 2))
 
     def _available_chat_width(self) -> int:
         viewport = self.scroll_area.viewport().width()
@@ -477,7 +477,7 @@ class MainWindow(QMainWindow):
             int(viewport * self.COLUMN_MAX_FRACTION),
             self.COLUMN_ABSOLUTE_MAX,
         )
-        return max(MessageBubble.MIN_WIDTH, min(column_width, viewport - 2 * self.MIN_MARGIN))
+        return int(max(MessageBubble.MIN_WIDTH, min(column_width, viewport - 2 * self.MIN_MARGIN)))
 
     def _apply_column_layout(self):
         """Centre a readable column instead of stretching text to 4K edges."""

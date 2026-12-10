@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import json
 import time
-from typing import Iterator
+from collections.abc import Iterator
 
-from PyQt6.QtCore import QThread, QObject, pyqtSignal
 import requests
+from PyQt6.QtCore import QObject, QThread, pyqtSignal
 
 from src.core.config import config
 from src.core.logging_setup import get_logger
@@ -43,7 +43,7 @@ class LLMWorker(QObject):
     RETRY_BASE_SECONDS = 0.8
     REQUEST_TIMEOUT = 60.0
 
-    def __init__(self, messages: list[dict], model: str, temperature: float, max_tokens: int):
+    def __init__(self, messages: list[dict], model: str, temperature: float, max_tokens: int) -> None:
         super().__init__()
         self.messages = messages
         self.model = model
@@ -52,11 +52,11 @@ class LLMWorker(QObject):
         self._cancelled = False
         self._text = ""
 
-    def cancel(self):
+    def cancel(self) -> None:
         log.info("LLM streaming cancelled by user")
         self._cancelled = True
 
-    def run(self):
+    def run(self) -> None:
         """Run the streaming chat completion."""
         self._text = ""
         flag = {"truncated": False}
@@ -93,7 +93,8 @@ class LLMWorker(QObject):
                 self.cancelled.emit()
                 return
             rounds += 1
-            cont_messages = self.messages + [
+            cont_messages = [
+                *self.messages,
                 {"role": "assistant", "content": self._text},
                 {"role": "user", "content": "Continue exactly where you left off."},
             ]
@@ -131,7 +132,7 @@ class LLMWorker(QObject):
         except ValueError:
             return 0.0
 
-    def _sleep_or_cancel(self, delay: float):
+    def _sleep_or_cancel(self, delay: float) -> None:
         deadline = time.monotonic() + delay
         while True:
             if self._cancelled:
@@ -141,7 +142,7 @@ class LLMWorker(QObject):
                 return
             time.sleep(min(0.2, remaining))
 
-    def _iter_sse(self, resp, flag) -> Iterator[str]:
+    def _iter_sse(self, resp: requests.Response, flag: dict) -> Iterator[str]:
         # Ensure UTF-8 encoding for the response
         resp.encoding = "utf-8"
         # Read in tiny chunks so SSE deltas are surfaced as they arrive
@@ -284,7 +285,7 @@ class LLMThread(QThread):
     cancelled = pyqtSignal()
     status = pyqtSignal(str)
 
-    def __init__(self, messages: list[dict], model: str, temperature: float, max_tokens: int):
+    def __init__(self, messages: list[dict], model: str, temperature: float, max_tokens: int) -> None:
         super().__init__()
         self.worker = LLMWorker(messages, model, temperature, max_tokens)
         self.worker.moveToThread(self)
@@ -305,7 +306,7 @@ class LLMThread(QThread):
         self.worker.error.connect(self.quit)
         self.worker.cancelled.connect(self.quit)
 
-    def cancel(self):
+    def cancel(self) -> None:
         self.worker.cancel()
 
 
@@ -314,12 +315,12 @@ class ConnectionTestThread(QThread):
 
     result = pyqtSignal(bool, str)
 
-    def __init__(self, base_url: str, api_key: str):
+    def __init__(self, base_url: str, api_key: str) -> None:
         super().__init__()
         self.base_url = base_url
         self.api_key = api_key
 
-    def run(self):
+    def run(self) -> None:
         base = self.base_url.rstrip("/")
         headers = {"Authorization": f"Bearer {self.api_key}"} if self.api_key else {}
         log.info("Testing connection", base_url=base, has_key=bool(self.api_key))

@@ -3,14 +3,14 @@
 from __future__ import annotations
 
 from PyQt6.QtCore import QRect, QSize, Qt
-from PyQt6.QtGui import QColor, QFontMetrics, QPainter
+from PyQt6.QtGui import QColor, QPainter
 from PyQt6.QtWidgets import QPlainTextEdit, QWidget
 
 
 class LineNumberArea(QWidget):
     """Gutter that paints the line numbers for a :class:`CodeEditor`."""
 
-    def __init__(self, editor: "CodeEditor"):
+    def __init__(self, editor: CodeEditor):
         super().__init__(editor)
         self._editor = editor
 
@@ -34,7 +34,7 @@ class CodeEditor(QPlainTextEdit):
 
     def line_number_area_width(self) -> int:
         digits = len(str(max(1, self.blockCount())))
-        return 18 + self.fontMetrics().horizontalAdvance("9") * digits
+        return 18 + int(self.fontMetrics().horizontalAdvance("9")) * digits
 
     def _update_line_number_area_width(self, _count: int):
         self.setViewportMargins(self.line_number_area_width(), 0, 0, 0)

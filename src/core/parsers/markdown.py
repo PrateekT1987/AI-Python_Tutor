@@ -365,12 +365,13 @@ def render_text_html(text: str) -> str:
 
         unordered = _UNORDERED.match(line)
         ordered = _ORDERED.match(line)
-        if unordered or ordered:
+        list_match = unordered or ordered
+        if list_match is not None:
             flush_paragraph()
             flush_quote()
             kind = "ul" if unordered else "ol"
             open_list(kind)
-            item = (unordered or ordered).group(1)
+            item = list_match.group(1)
             out.append(
                 f'<li style="margin:2px 0;">{render_inline_html(item)}</li>'
             )

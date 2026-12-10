@@ -27,13 +27,19 @@ Thumbs.db
 # Logs
 *.log
 
-# Test artifacts
+# Test / tool caches
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
 .coverage
 htmlcov/
+bandit-report.json
+bandit-report.sarif
+
+# Generated session transcripts (may contain chat contents / secrets)
+session-*.md
 
 # Temporary files
 *.tmp
 *.temp
 .env
-*.md

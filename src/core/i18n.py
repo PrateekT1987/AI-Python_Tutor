@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
 
 from PyQt6.QtCore import QCoreApplication, QLocale, QTranslator
@@ -57,10 +56,10 @@ def tr(context: str, text: str, disambiguation: str | None = None, n: int = -1) 
 
     Wrapper around QCoreApplication.translate() for convenience.
     """
-    return QCoreApplication.translate(context, text, disambiguation, n)
+    return str(QCoreApplication.translate(context, text, disambiguation, n))
 
 
 # Convenience function for use in non-QObject classes
 def _(text: str) -> str:
     """Shorthand for tr() with default context."""
-    return QCoreApplication.translate("PythonTutor", text)
+    return str(QCoreApplication.translate("PythonTutor", text))

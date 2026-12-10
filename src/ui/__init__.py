@@ -4,26 +4,26 @@ from __future__ import annotations
 
 from .main_window import MainWindow
 from .widgets import (
-    MessageBubble,
-    ScratchpadWidget,
-    InputArea,
     ChatInput,
-    LevelSelector,
-    PythonHighlighter,
-    MarkdownHighlighter,
     CodeEditor,
+    InputArea,
+    LevelSelector,
     LineNumberArea,
+    MarkdownHighlighter,
+    MessageBubble,
+    PythonHighlighter,
+    ScratchpadWidget,
 )
 
 __all__ = [
-    "MainWindow",
-    "MessageBubble",
-    "ScratchpadWidget",
-    "InputArea",
     "ChatInput",
-    "LevelSelector",
-    "PythonHighlighter",
-    "MarkdownHighlighter",
     "CodeEditor",
+    "InputArea",
+    "LevelSelector",
     "LineNumberArea",
+    "MainWindow",
+    "MarkdownHighlighter",
+    "MessageBubble",
+    "PythonHighlighter",
+    "ScratchpadWidget",
 ]

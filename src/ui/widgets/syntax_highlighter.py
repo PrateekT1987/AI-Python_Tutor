@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING
 
-from PyQt6.QtGui import QSyntaxHighlighter, QTextCharFormat, QColor, QFont
+from PyQt6.QtGui import QColor, QFont, QSyntaxHighlighter, QTextCharFormat
 
 if TYPE_CHECKING:
     from PyQt6.QtGui import QTextDocument
@@ -52,14 +52,12 @@ FUNCTIONS = {
     "print", "len", "range", "enumerate", "zip", "map", "filter", "sorted",
     "min", "max", "sum", "abs", "round", "open", "input", "isinstance",
     "issubclass", "hasattr", "getattr", "setattr", "delattr", "type",
-    "isinstance", "issubclass", "callable", "iter", "next", "reversed",
-    "enumerate", "zip", "map", "filter", "all", "any", "sum", "max", "min",
-    "open", "input", "print", "int", "float", "str", "bool", "list", "dict",
+    "callable", "iter", "next", "reversed",
+    "all", "any", "int", "float", "str", "bool", "list", "dict",
     "set", "tuple", "frozenset", "bytes", "bytearray", "memoryview",
-    "object", "property", "classmethod", "staticmethod", "property",
-    "super", "vars", "dir", "help", "compile", "eval", "exec", "globals",
+    "object", "property", "classmethod", "staticmethod", "super", "vars", "dir", "help", "compile", "eval", "exec", "globals",
     "locals", "id", "hash", "hex", "oct", "bin", "chr", "ord", "ascii",
-    "repr", "format", "slice", "property", "classmethod", "staticmethod",
+    "repr", "format", "slice",
 }
 
 # Common class names
@@ -68,18 +66,18 @@ CLASSES = {
     "AttributeError", "RuntimeError", "StopIteration", "GeneratorExit",
     "KeyboardInterrupt", "SystemExit", "BaseException", "OSError", "IOError",
     "FileNotFoundError", "PermissionError", "ConnectionError", "TimeoutError",
-    "ValueError", "TypeError", "NameError", "SyntaxError", "IndentationError",
+    "NameError", "SyntaxError", "IndentationError",
     "UnicodeError", "UnicodeDecodeError", "UnicodeEncodeError", "UnicodeTranslateError",
     "list", "dict", "set", "tuple", "str", "int", "float", "bool", "complex",
     "bytes", "bytearray", "memoryview", "object", "type", "property",
-    "classmethod", "staticmethod", "property", "super", "object",
+    "classmethod", "staticmethod", "super",
 }
 
 
 class PythonHighlighter(QSyntaxHighlighter):
     """Syntax highlighter for Python code."""
     
-    def __init__(self, document: "QTextDocument"):
+    def __init__(self, document: QTextDocument):
         super().__init__(document)
         self._setup_formats()
         self._build_patterns()

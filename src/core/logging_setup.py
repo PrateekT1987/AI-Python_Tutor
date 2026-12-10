@@ -7,6 +7,7 @@ import logging.handlers
 import os
 import sys
 from pathlib import Path
+from typing import Any
 
 try:
     import structlog
@@ -78,7 +79,7 @@ def configure_logging(level: int = logging.INFO, json_output: bool = False) -> N
         )
 
 
-def get_logger(name: str):
+def get_logger(name: str) -> Any:
     """Get a logger instance (structlog if available, else stdlib)."""
     if HAS_STRUCTLOG:
         return structlog.get_logger(name)

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 from pathlib import Path
 
 from PyQt6.QtCore import Qt, pyqtSignal
@@ -10,10 +11,8 @@ from PyQt6.QtWidgets import (
     QDialog,
     QHBoxLayout,
     QLabel,
-    QPlainTextEdit,
     QPushButton,
     QVBoxLayout,
-    QWidget,
 )
 
 from src.core.logging_setup import get_logger
@@ -112,10 +111,8 @@ class ScratchpadWidget(QDialog):
     def _load_content(self):
         scratch_file = self._scratch_path()
         if scratch_file.exists():
-            try:
+            with contextlib.suppress(OSError):
                 self.editor.setPlainText(scratch_file.read_text(encoding="utf-8"))
-            except OSError:
-                pass
 
     def _save(self):
         scratch_file = self._scratch_path()

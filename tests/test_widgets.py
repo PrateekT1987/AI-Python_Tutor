@@ -19,8 +19,13 @@ from PyQt6.QtWidgets import QApplication
 app = QApplication.instance() or QApplication([])
 
 from src.ui.widgets import (
-    MessageBubble, ScratchpadWidget, InputArea, ChatInput,
-    LevelSelector, PythonHighlighter, MarkdownHighlighter
+    ChatInput,
+    InputArea,
+    LevelSelector,
+    MarkdownHighlighter,
+    MessageBubble,
+    PythonHighlighter,
+    ScratchpadWidget,
 )
 
 

@@ -3,29 +3,29 @@
 from __future__ import annotations
 
 from .markdown import (
+    Block,
+    InlineSpan,
+    escape_html,
+    format_table,
+    looks_truncated,
     parse_blocks,
     parse_inline,
     parse_table,
-    format_table,
     render_inline_html,
     render_table_html,
     render_text_html,
-    escape_html,
-    Block,
-    InlineSpan,
-    looks_truncated,
 )
 
 __all__ = [
+    "Block",
+    "InlineSpan",
+    "escape_html",
+    "format_table",
+    "looks_truncated",
     "parse_blocks",
     "parse_inline",
     "parse_table",
-    "format_table",
     "render_inline_html",
     "render_table_html",
     "render_text_html",
-    "escape_html",
-    "Block",
-    "InlineSpan",
-    "looks_truncated",
 ]

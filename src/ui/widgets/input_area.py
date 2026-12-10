@@ -2,10 +2,8 @@
 
 from __future__ import annotations
 
-import math
-
-from PyQt6.QtCore import QTimer, Qt, pyqtSignal
-from PyQt6.QtGui import QFontMetrics, QKeySequence, QShortcut
+from PyQt6.QtCore import Qt, QTimer, pyqtSignal
+from PyQt6.QtGui import QFontMetrics
 from PyQt6.QtWidgets import QHBoxLayout, QLabel, QPlainTextEdit, QPushButton, QWidget
 
 
@@ -15,11 +13,12 @@ class ChatInput(QPlainTextEdit):
     submit_requested = pyqtSignal()
 
     def keyPressEvent(self, event):
-        if event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
-            if not (event.modifiers() & Qt.KeyboardModifier.ShiftModifier):
-                self.submit_requested.emit()
-                event.accept()
-                return
+        if event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter) and not (
+            event.modifiers() & Qt.KeyboardModifier.ShiftModifier
+        ):
+            self.submit_requested.emit()
+            event.accept()
+            return
         super().keyPressEvent(event)
 
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import os
-from dataclasses import dataclass, field, asdict
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -41,7 +41,7 @@ class Config:
     )
     MAX_CONTEXT_CHARS: int = 24000
     
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         # Load environment variables first
         load_dotenv()
         # Load from environment
@@ -66,7 +66,7 @@ class Config:
             return
 
         try:
-            with open(self.config_path, "r", encoding="utf-8") as f:
+            with open(self.config_path, encoding="utf-8") as f:
                 data = json.load(f)
         except (json.JSONDecodeError, OSError):
             return

@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import os
 import sys
-import traceback
+from types import TracebackType
 
 # Silence Qt Wayland text-input debug spam (must be set before Qt is imported)
 os.environ.setdefault("QT_LOGGING_RULES", "qt.qpa.wayland.textinput=false")
@@ -19,18 +19,24 @@ from src.core.logging_setup import configure_logging, get_logger
 configure_logging()
 log = get_logger(__name__)
 
+from PyQt6.QtCore import QLocale, Qt
 from PyQt6.QtWidgets import QApplication, QMessageBox
-from PyQt6.QtCore import Qt, QLocale
 
 from src.core.config import config
-from src.core.i18n import I18nManager, i18n as i18n_module
+from src.core.i18n import I18nManager
 from src.ui.main_window import MainWindow
 from src.ui.theme import apply_theme
 
+# Set once the QApplication exists; kept module-level so tests can inspect it.
+i18n: I18nManager | None = None
 
-def _excepthook(exc_type, exc_value, exc_tb):
+
+def _excepthook(
+    exc_type: type[BaseException],
+    exc_value: BaseException,
+    exc_tb: TracebackType | None,
+) -> None:
     """Global exception handler for uncaught exceptions."""
-    tb = "".join(traceback.format_exception(exc_type, exc_value, exc_tb))
     log.critical("Uncaught exception", exc_info=(exc_type, exc_value, exc_tb))
     # Show a user-friendly dialog if QApplication exists
     app = QApplication.instance()
@@ -70,7 +76,7 @@ def main() -> int:
     window = MainWindow(config)
     window.show()
 
-    exit_code = app.exec()
+    exit_code = int(app.exec())
     log.info("Application exiting", exit_code=exit_code)
     return exit_code
 
